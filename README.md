@@ -86,16 +86,6 @@ To minimize architectural complexity while maintaining scalability, the Queue de
 
 ---
 
-## 🧪 Testing
-
-Run the automated test suite to verify all requirements (Health, Submissions, Pagination, Caching, Rate Limiting):
-
-```bash
-npm run test
-```
-
----
-
 ## Assumptions
 - PostgreSQL and Redis are available on their standard ports if running locally.
 - Uploaded files are saved to the local `uploads/` directory (mapped as a volume in Docker).
