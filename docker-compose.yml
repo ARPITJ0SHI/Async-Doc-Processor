@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docprocessor
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/docprocessor
+      REDIS_URL: redis://redis:6379
+      WORKERS: "ON"
+    depends_on: [postgres, redis]
+    volumes: [uploads:/app/uploads]
+    restart: on-failure
+
+volumes:
+  pgdata:
+  uploads:
